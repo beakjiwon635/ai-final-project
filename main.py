@@ -20,7 +20,7 @@ def 읽기(경로):
         with open(경로, encoding="utf-8") as f:
             for 행 in csv.DictReader(f):
                 행들.append(행)
-    except:
+    except FileNotFoundError:
         return []
     return 행들
 
