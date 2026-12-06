@@ -39,10 +39,24 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            if 설정["이름"] == "수면기록" and "~" in 원값:
+                시작, 종료 = 원값.split("~")
+                시작시, 시작분 = map(int, 시작.split(":"))
+                종료시, 종료분 = map(int, 종료.split(":"))
+
+                if not ( 0 <= 시작시 <24 and 0 <= 종료시 <24
+                        and 0 <= 시작분 <60 and 0<= 종료분 < 60):
+                    raise ValueError("잘못된 시각")
+                
+                시작시간 = 시작시 * 60 + 시작분
+                종료시간 = 종료시 *60 + 종료분
+                값 = (종료시간 - 시작시간) % 1440 / 60 
+            else:
+                값 = int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
-            continue
+            continue 
+            
 
         if 값 < 0 or 값 > 설정["최댓값"]:
             버림["범위 밖"] += 1
