@@ -9,7 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
-
+import sys
 import config
 
 
@@ -116,9 +116,22 @@ def 분석하고_출력하기(남김, 설정):
     else:
         print("전체 평균: 분석할 행이 없습니다")
 
+def 결과_저장하기(남김):
+    결과 = 묶기(남김)
+
+    with open("결과.csv", "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["분류", "합계", "건수", "최댓값"])
+
+        for 분류, 값 in 결과.items():
+            writer.writerow([분류, 값[0], 값[1], 값[2]])
 
 def main():
-    설정 = config.설정()
+    if len(sys.argv) >= 2:
+        이름 = sys.argv[1]
+    else:
+        이름 = config.사용할_도메인
+    설정 = config.DOMAINS[이름]
     print("=== %s 분석 ===" % 설정["이름"])
 
     행들 = 읽기(설정["파일"])
@@ -130,7 +143,12 @@ def main():
         sum(버림.values()),
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
+    if len(sys.argv) >= 3:
+        검색어 = sys.argv[2]
+        남김 = [행 for 행 in 남김 if 행[1] == 검색어]
+
     분석하고_출력하기(남김, 설정)
+    결과_저장하기(남김)
 
 
 if __name__ == "__main__":
