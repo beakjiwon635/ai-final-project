@@ -21,7 +21,7 @@ def 읽기(경로):
             for 행 in csv.DictReader(f):
                 행들.append(행)
     except FileNotFoundError:
-        return []
+        raise
     return 행들
 
 
